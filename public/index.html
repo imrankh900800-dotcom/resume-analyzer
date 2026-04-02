@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">AI-Powered Resume Insights</p>
+        <h1>Get instant, actionable feedback on your resume.</h1>
+        <p class="subtitle">
+          Upload a PDF/DOCX or paste your resume text to get a score, strengths, weaknesses, and
+          improvement suggestions in seconds.
+        </p>
+      </section>
+
+      <section class="analyzer-card">
+        <div
+          id="dropZone"
+          class="drop-zone"
+          tabindex="0"
+          role="button"
+          aria-label="Drop resume file here or click to upload"
+        >
+          <input id="fileInput" type="file" accept=".pdf,.docx" hidden />
+          <p class="drop-title">Drop your resume here</p>
+          <p class="drop-subtitle">or click to browse (PDF/DOCX, max 5MB)</p>
+          <p id="fileName" class="file-name"></p>
+        </div>
+
+        <div class="divider"><span>OR</span></div>
+
+        <label for="resumeText" class="input-label">Paste resume text</label>
+        <textarea
+          id="resumeText"
+          placeholder="Paste your resume content here..."
+          rows="10"
+        ></textarea>
+
+        <div class="action-row">
+          <button id="analyzeBtn" class="btn-primary">Analyze Resume</button>
+          <button id="resetBtn" class="btn-secondary" type="button">Re-analyze</button>
+        </div>
+
+        <div id="statusBox" class="status-box" aria-live="polite"></div>
+
+        <div id="loading" class="loading hidden">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Analyzing your resume...</p>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="score-panel">
+          <div id="scoreCircle" class="score-circle">
+            <span id="scoreValue">0</span>
+          </div>
+          <p>Overall Resume Score</p>
+        </div>
+
+        <div class="grid">
+          <article class="result-card">
+            <h3>Strengths ✅</h3>
+            <ul id="strengthsList"></ul>
+          </article>
+          <article class="result-card">
+            <h3>Weaknesses ❌</h3>
+            <ul id="weaknessesList"></ul>
+          </article>
+          <article class="result-card full-width">
+            <h3>Suggestions 💡</h3>
+            <ul id="suggestionsList"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
