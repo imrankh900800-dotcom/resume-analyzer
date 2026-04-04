@@ -3,87 +3,224 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume Analyzer</title>
+    <title>ResumeIQ SaaS - AI Resume Analyzer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{--bg:#060b16;--panel:#10182bd6;--line:#ffffff22;--text:#eaf1ff;--muted:#9cb0d3;--brand:#4d85ff;--brand2:#7d58ff;--good:#27c066;--bad:#ef4444;--info:#3b82f6;--warn:#f59e0b}
+      *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui;background:radial-gradient(circle at 15% 10%,#7057ff4d,transparent 40%),radial-gradient(circle at 85% 0%,#4d85ff4d,transparent 35%),var(--bg);color:var(--text)}
+      .wrap{max-width:1150px;margin:0 auto;padding:32px 18px 60px}.hero{text-align:center;margin-bottom:22px}.hero h1{font-size:clamp(2rem,4vw,3rem);margin:10px auto;max-width:840px}.hero p{max-width:760px;margin:0 auto;color:var(--muted);line-height:1.6}
+      .grid{display:grid;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(10px)}
+      .features{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.feature{padding:12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff12}.feature strong{display:block}
+      .dashboard{grid-template-columns:1.5fr 1fr}.btn{border:none;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff}.btn-secondary{background:#ffffff14;color:#fff}.btn-danger{background:#ef4444;color:#fff}
+      .row{display:flex;gap:10px;flex-wrap:wrap}.input,textarea,select{width:100%;background:#02071375;color:#fff;border:1px solid #ffffff22;border-radius:10px;padding:10px}textarea{min-height:140px;resize:vertical}
+      .drop{border:2px dashed #a8beff55;border-radius:12px;text-align:center;padding:24px;cursor:pointer;background:#4d85ff14}.drop.drag{background:#4d85ff2e}.muted{color:var(--muted)}
+      .status{min-height:20px;margin-top:8px}.ok{color:#9ee8bc}.err{color:#ffc5c5}.hidden{display:none!important}
+      .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab{padding:8px 12px;border-radius:999px;border:1px solid #ffffff22;background:#ffffff08;cursor:pointer}.tab.active{background:#4d85ff36;border-color:#9fb8ff}
+      .score-circle{width:140px;height:140px;border:10px solid var(--warn);border-radius:999px;display:grid;place-items:center;font-size:2.1rem;font-weight:800;margin:6px auto}
+      .breakdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{background:#ffffff08;border:1px solid #ffffff1f;border-radius:12px;padding:12px}.card h4{margin:0 0 8px}.green{color:var(--good)}.red{color:var(--bad)}.blue{color:#8eb9ff}
+      .template-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.template{border:1px solid #ffffff22;border-radius:12px;padding:10px;cursor:pointer;background:#ffffff08}.template.active{outline:2px solid #7fa4ff}
+      .preview{position:relative;background:#fff;color:#111;border-radius:14px;padding:14px;min-height:210px}.preview.free{filter:blur(1px)}.watermark{position:absolute;inset:0;display:grid;place-items:center;font-size:1.2rem;font-weight:800;color:#cc000080;transform:rotate(-18deg);pointer-events:none}
+      .pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff22;font-size:.85rem}
+      @media (max-width:950px){.features,.breakdown,.template-grid,.dashboard{grid-template-columns:1fr 1fr}}@media (max-width:680px){.features,.breakdown,.template-grid,.dashboard{grid-template-columns:1fr}}
+    </style>
   </head>
   <body>
-    <main class="app-shell">
+    <div class="wrap">
       <section class="hero">
-        <p class="eyebrow">AI-Powered Resume Insights</p>
-        <h1>Get instant, actionable feedback on your resume.</h1>
-        <p class="subtitle">
-          Upload a PDF/DOCX or paste your resume text to get a score, strengths, weaknesses, and
-          improvement suggestions in seconds.
-        </p>
+        <p class="pill">AI Resume SaaS</p>
+        <h1>Land more interviews with AI-powered resume analysis</h1>
+        <p>Upload resumes, get ATS + keyword diagnostics, match to job descriptions, and generate premium AI resume improvements with monetization-ready controls.</p>
       </section>
 
-      <section class="analyzer-card">
-        <div
-          id="dropZone"
-          class="drop-zone"
-          tabindex="0"
-          role="button"
-          aria-label="Drop resume file here or click to upload"
-        >
-          <input id="fileInput" type="file" accept=".pdf,.docx" hidden />
-          <p class="drop-title">Drop your resume here</p>
-          <p class="drop-subtitle">or click to browse (PDF/DOCX, max 5MB)</p>
-          <p id="fileName" class="file-name"></p>
-        </div>
-
-        <div class="divider"><span>OR</span></div>
-
-        <label for="resumeText" class="input-label">Paste resume text</label>
-        <textarea
-          id="resumeText"
-          placeholder="Paste your resume content here..."
-          rows="10"
-        ></textarea>
-
-        <div class="action-row">
-          <button id="analyzeBtn" class="btn-primary">Analyze Resume</button>
-          <button id="resetBtn" class="btn-secondary" type="button">Re-analyze</button>
-        </div>
-
-        <div id="statusBox" class="status-box" aria-live="polite"></div>
-
-        <div id="loading" class="loading hidden">
-          <div class="spinner" aria-hidden="true"></div>
-          <p>Analyzing your resume...</p>
-        </div>
+      <section class="grid features">
+        <div class="feature"><strong>ATS Score</strong><span class="muted">Heuristic + AI weighted scoring</span></div>
+        <div class="feature"><strong>Resume Builder</strong><span class="muted">Industry-specific AI bullet generation</span></div>
+        <div class="feature"><strong>Job Match</strong><span class="muted">Missing keywords + match percentage</span></div>
+        <div class="feature"><strong>AI Suggestions</strong><span class="muted">Concrete edits to improve results</span></div>
       </section>
 
-      <section id="results" class="results hidden" aria-live="polite">
-        <div class="score-panel">
-          <div id="scoreCircle" class="score-circle">
-            <span id="scoreValue">0</span>
+      <section class="grid dashboard">
+        <div class="panel">
+          <h2>Dashboard</h2>
+          <div id="drop" class="drop" tabindex="0">Drop resume (PDF/DOCX) or click to upload<br /><small class="muted">Max 5MB · field name: resume</small><input id="file" type="file" hidden accept=".pdf,.docx" /></div>
+          <p id="fileName" class="muted"></p>
+          <label>Resume Text</label>
+          <textarea id="resumeText" placeholder="Or paste resume text..."></textarea>
+          <label>Job Description (for match)</label>
+          <textarea id="jobDescription" placeholder="Paste target job description..."></textarea>
+          <div class="row">
+            <button id="uploadBtn" class="btn btn-secondary">Upload</button>
+            <button id="analyzeBtn" class="btn btn-primary">Analyze</button>
+            <button id="resetBtn" class="btn btn-danger">Reset</button>
           </div>
-          <p>Overall Resume Score</p>
+          <p id="status" class="status"></p>
         </div>
 
-        <div class="grid">
-          <article class="result-card">
-            <h3>Strengths ✅</h3>
-            <ul id="strengthsList"></ul>
-          </article>
-          <article class="result-card">
-            <h3>Weaknesses ❌</h3>
-            <ul id="weaknessesList"></ul>
-          </article>
-          <article class="result-card full-width">
-            <h3>Suggestions 💡</h3>
-            <ul id="suggestionsList"></ul>
-          </article>
+        <div class="panel">
+          <h3>Plan & Access</h3>
+          <label><input id="premium" type="checkbox" /> Premium User</label>
+          <p class="muted">Free: Upload + score + preview. Premium: downloads, full AI improvements, job matching.</p>
+          <h3>Template Selection</h3>
+          <div class="template-grid" id="templates"></div>
+          <div class="row" style="margin-top:10px">
+            <button id="downloadBtn" class="btn btn-secondary">Download Report</button>
+            <button id="upgradeBtn" class="btn btn-primary">Upgrade to download</button>
+          </div>
+          <h3>My Resumes</h3>
+          <div class="row"><input id="userId" class="input" value="demo-user" /><button id="loadResumesBtn" class="btn btn-secondary">Load</button></div>
+          <ul id="resumeList"></ul>
         </div>
       </section>
-    </main>
 
-    <script src="script.js"></script>
+      <section id="results" class="panel hidden" style="margin-top:16px">
+        <h2>Result Page</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="analysis">Analysis</button>
+          <button class="tab" data-tab="keywords">Keywords</button>
+          <button class="tab" data-tab="suggestions">Suggestions</button>
+          <button class="tab" data-tab="improve">Improve Resume</button>
+        </div>
+
+        <div id="tab-analysis" class="tab-pane">
+          <div class="score-circle" id="scoreCircle">0</div>
+          <div class="breakdown">
+            <div class="card"><h4>ATS Score</h4><p id="atsScore">0</p></div>
+            <div class="card"><h4>Keyword Score</h4><p id="keywordScore">0</p></div>
+            <div class="card"><h4>Impact Score</h4><p id="impactScore">0</p></div>
+            <div class="card"><h4>Formatting Score</h4><p id="formatScore">0</p></div>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:12px">
+            <div class="card"><h4 class="green">Strengths</h4><ul id="strengths"></ul></div>
+            <div class="card"><h4 class="red">Weaknesses</h4><ul id="weaknesses"></ul></div>
+            <div class="card"><h4 class="blue">Suggestions</h4><ul id="suggestions"></ul></div>
+          </div>
+        </div>
+
+        <div id="tab-keywords" class="tab-pane hidden"><h3>Job Match</h3><p>Match: <strong id="matchPercent">0%</strong></p><h4>Missing Keywords</h4><ul id="missingKeywords"></ul></div>
+        <div id="tab-suggestions" class="tab-pane hidden"><h3>Improvement Suggestions</h3><ul id="jobSuggestions"></ul></div>
+        <div id="tab-improve" class="tab-pane hidden">
+          <h3>AI Resume Builder (Premium)</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+            <input class="input" id="name" placeholder="Name" /><input class="input" id="role" placeholder="Role" />
+            <input class="input" id="experience" placeholder="Experience (e.g. 6 years)" /><input class="input" id="industry" placeholder="Industry (SCM, Logistics, Data...)" />
+          </div>
+          <textarea id="skills" placeholder="Skills (comma separated)"></textarea>
+          <div class="row"><button id="generateRoleBtn" class="btn btn-primary">Generate bullet points from role</button><button id="enhanceBtn" class="btn btn-secondary">Enhance Resume with AI</button></div>
+          <h4>Generated Summary</h4><p id="summaryOut" class="card"></p>
+          <h4>Generated Bullet Points</h4><ul id="bulletsOut"></ul>
+        </div>
+
+        <h3>Resume Preview</h3>
+        <div id="preview" class="preview free">
+          <div id="watermark" class="watermark">PREVIEW ONLY - UPGRADE TO DOWNLOAD</div>
+          <div id="previewContent"></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const templates = [
+        { name: 'Modern', render: (txt) => `<h2 style="margin:0;color:#1a56db">Modern Resume</h2><p>${txt}</p>` },
+        { name: 'Minimal', render: (txt) => `<h2 style="margin:0;font-weight:500;border-bottom:1px solid #ccc">Minimal Resume</h2><p style="font-size:14px">${txt}</p>` },
+        { name: 'Professional', render: (txt) => `<div style="display:flex;gap:14px"><div style="width:35%;background:#f3f4f6;padding:10px">Profile</div><div style="width:65%"><h2 style="margin:0">Professional Resume</h2><p>${txt}</p></div></div>` },
+        { name: 'Creative', render: (txt) => `<div style="background:linear-gradient(120deg,#f0f4ff,#fff7ed);padding:10px;border-radius:10px"><h2 style="margin:0;color:#6d28d9">Creative Resume</h2><p>${txt}</p></div>` }
+      ];
+      let selectedTemplate = 'Modern';
+      let selectedFile = null;
+      let lastResumeId = null;
+
+      const el = (id) => document.getElementById(id);
+      const status = (msg, type='ok') => { el('status').textContent = msg; el('status').className = `status ${type === 'err' ? 'err' : 'ok'}`; };
+      const setLoading = (v) => ['uploadBtn','analyzeBtn','generateRoleBtn','enhanceBtn'].forEach((id)=>el(id).disabled=v);
+      const isPremium = () => el('premium').checked;
+      const userId = () => el('userId').value.trim() || 'demo-user';
+
+      function safeList(id, items){ const ul=el(id); ul.innerHTML=''; (items?.length?items:['No items']).forEach((i)=>{ const li=document.createElement('li'); li.textContent=i; ul.appendChild(li);}); }
+      function renderTemplates(){
+        el('templates').innerHTML='';
+        templates.forEach(t=>{const d=document.createElement('div'); d.className='template'+(t.name===selectedTemplate?' active':''); d.innerHTML=`<strong>${t.name}</strong><p class="muted">${t.name} layout</p>`; d.onclick=()=>{selectedTemplate=t.name;renderTemplates();renderPreview();}; el('templates').appendChild(d);});
+      }
+      function renderPreview(text=''){ const template = templates.find(t=>t.name===selectedTemplate) || templates[0]; el('previewContent').innerHTML = template.render((text || el('resumeText').value || 'Resume preview...').slice(0,1800).replace(/\n/g,'<br/>')); }
+      function setPremiumUI(){ el('downloadBtn').disabled=!isPremium(); el('upgradeBtn').classList.toggle('hidden', isPremium()); el('preview').classList.toggle('free', !isPremium()); el('watermark').classList.toggle('hidden', isPremium()); }
+
+      async function uploadFile(){
+        if(!selectedFile) throw new Error('Select a file first.');
+        const fd = new FormData();
+        fd.append('resume', selectedFile);
+        const r = await fetch('/upload',{method:'POST',body:fd});
+        const p = await r.json();
+        if(!r.ok) throw new Error(p.message||'Upload failed');
+        el('resumeText').value = p.text;
+        renderPreview(p.text);
+      }
+
+      async function analyze(){
+        const text = el('resumeText').value.trim();
+        if(!text) throw new Error('Resume text required.');
+        const payload = { text, jobDescription: el('jobDescription').value.trim(), userId: userId(), isPremium: isPremium(), template: selectedTemplate };
+        const r = await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const p = await r.json();
+        if(!r.ok) throw new Error(p.message||'Analyze failed');
+        const a = p.analysis; lastResumeId = p.resumeId;
+        el('results').classList.remove('hidden');
+        el('scoreCircle').textContent = a.score;
+        el('scoreCircle').style.borderColor = a.score >= 75 ? 'var(--good)' : a.score >= 50 ? 'var(--warn)' : 'var(--bad)';
+        el('atsScore').textContent = a.scoreBreakdown.atsScore;
+        el('keywordScore').textContent = a.scoreBreakdown.keywordScore;
+        el('impactScore').textContent = a.scoreBreakdown.impactScore;
+        el('formatScore').textContent = a.scoreBreakdown.formattingScore;
+        safeList('strengths',a.strengths);safeList('weaknesses',a.weaknesses);safeList('suggestions',a.suggestions);
+        el('matchPercent').textContent = `${a.jobMatch.matchPercent}%`;
+        safeList('missingKeywords',a.jobMatch.missingKeywords);
+        safeList('jobSuggestions',a.jobMatch.suggestions);
+        renderPreview(text);
+      }
+
+      async function build(kind){
+        const premium = isPremium();
+        const base = { isPremium: premium, role: el('role').value, industry: el('industry').value };
+        const payload = kind === 'generate'
+          ? { ...base, name: el('name').value, experience: el('experience').value, skills: el('skills').value }
+          : { ...base, resumeText: el('resumeText').value };
+
+        const route = kind === 'generate' ? '/builder/generate' : '/builder/enhance';
+        const r = await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const p = await r.json();
+        if(!r.ok) throw new Error(p.message||'AI builder failed');
+        el('summaryOut').textContent = p.content.professionalSummary;
+        safeList('bulletsOut', p.content.bulletPoints);
+      }
+
+      async function loadResumes(){
+        const r = await fetch(`/resumes/${encodeURIComponent(userId())}`); const p = await r.json();
+        if(!r.ok) throw new Error(p.message||'Load failed');
+        const ul = el('resumeList'); ul.innerHTML='';
+        p.resumes.forEach((item)=>{ const li = document.createElement('li'); const b=document.createElement('button'); b.className='btn btn-secondary'; b.textContent = `${new Date(item.createdAt).toLocaleString()} · Score ${item.analysis.score}`; b.onclick=async()=>{ const rr=await fetch(`/resume/${item.id}`); const rp=await rr.json(); if(rr.ok){el('resumeText').value=rp.resume.resumeText; el('jobDescription').value=rp.resume.jobDescription; selectedTemplate=rp.resume.template||'Modern'; renderTemplates(); renderPreview(rp.resume.resumeText);} }; li.appendChild(b); ul.appendChild(li); });
+      }
+
+      function initTabs(){ document.querySelectorAll('.tab').forEach((btn)=>btn.onclick=()=>{ document.querySelectorAll('.tab').forEach((x)=>x.classList.remove('active')); btn.classList.add('active'); document.querySelectorAll('.tab-pane').forEach((pane)=>pane.classList.add('hidden')); el(`tab-${btn.dataset.tab}`).classList.remove('hidden'); }); }
+
+      ['dragenter','dragover'].forEach(evt=>el('drop').addEventListener(evt,(e)=>{e.preventDefault();el('drop').classList.add('drag');}));
+      ['dragleave','drop'].forEach(evt=>el('drop').addEventListener(evt,(e)=>{e.preventDefault();el('drop').classList.remove('drag');}));
+      el('drop').addEventListener('drop',(e)=>{ selectedFile=e.dataTransfer.files?.[0]||null; el('fileName').textContent=selectedFile?`Selected: ${selectedFile.name}`:''; });
+      el('drop').onclick=()=>el('file').click(); el('file').onchange=(e)=>{ selectedFile=e.target.files?.[0]||null; el('fileName').textContent=selectedFile?`Selected: ${selectedFile.name}`:''; };
+
+      el('uploadBtn').onclick=async()=>{ try{setLoading(true);await uploadFile();status('Uploaded and extracted text.');}catch(err){status(err.message,'err');}finally{setLoading(false);} };
+      el('analyzeBtn').onclick=async()=>{ try{setLoading(true);await analyze();status('Analysis complete.');}catch(err){status(err.message,'err');}finally{setLoading(false);} };
+      el('resetBtn').onclick=()=>{ selectedFile=null; el('file').value=''; el('fileName').textContent=''; el('resumeText').value=''; el('jobDescription').value=''; el('results').classList.add('hidden'); status('Reset complete.'); renderPreview(''); };
+      el('generateRoleBtn').onclick=async()=>{ try{setLoading(true);await build('generate');status('Bullet points generated.');}catch(err){status(err.message,'err');}finally{setLoading(false);} };
+      el('enhanceBtn').onclick=async()=>{ try{setLoading(true);await build('enhance');status('Resume enhanced.');}catch(err){status(err.message,'err');}finally{setLoading(false);} };
+      el('loadResumesBtn').onclick=async()=>{ try{await loadResumes();status('Loaded resume history.');}catch(err){status(err.message,'err');} };
+      el('premium').onchange=setPremiumUI;
+      el('downloadBtn').onclick=()=>{ if(!lastResumeId){status('Analyze a resume first.','err');return;} window.open(`/download/${lastResumeId}?premium=${isPremium()}`,'_blank'); };
+      el('upgradeBtn').onclick=()=>alert('Upgrade to download high-quality resume');
+
+      document.addEventListener('contextmenu',(e)=>{ if(!isPremium()) e.preventDefault(); });
+      document.addEventListener('keydown',(e)=>{ if(!isPremium() && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='p'){ e.preventDefault(); alert('Upgrade to download high-quality resume'); } });
+
+      renderTemplates(); renderPreview(''); setPremiumUI(); initTabs();
+    </script>
   </body>
 </html>
